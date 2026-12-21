@@ -1,19 +1,12 @@
-
 import { useState } from "react";
-import {
-  Send,
-  Mail,
-  Phone,
-  MapPin,
-  ArrowRight,
-  Loader2,
-} from "lucide-react";
-
+import { Send, Mail, MapPin, ArrowRight, Loader2 } from "lucide-react";
 import { contact } from "../data/portfolioData";
+import PhoneMenu from "./PhoneMenu";
 
-// Web3Forms Access Key
-const WEB3FORMS_ACCESS_KEY =
-  "c7b3e86c-8d40-439b-a0c1-810bc6b07670";
+// Get this from https://web3forms.com (free) — it tells Web3Forms which
+// inbox to deliver submissions to. Safe to keep in client-side code;
+// that's how Web3Forms is designed to work.
+const WEB3FORMS_ACCESS_KEY = "test-key-123";
 
 const initialForm = {
   name: "",
@@ -29,35 +22,21 @@ function Contact() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Handle input changes
   function handleChange(e) {
     const { name, value } = e.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setForm((prev) => ({ ...prev, [name]: value }));
   }
 
-  // Handle form submission
   async function handleSubmit(e) {
     e.preventDefault();
     setSent(false);
 
-    if (
-      !form.name.trim() ||
-      !form.email.trim() ||
-      !form.subject.trim() ||
-      !form.message.trim()
-    ) {
-      setError(
-        "Please fill in your name, email, subject and message."
-      );
+    if (!form.name.trim() || !form.email.trim() || !form.subject.trim() || !form.message.trim()) {
+      setError("Please fill in your name, email, subject and message.");
       return;
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     if (!emailPattern.test(form.email.trim())) {
       setError("Please enter a valid email address.");
       return;
@@ -67,100 +46,67 @@ function Contact() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "https://api.web3forms.com/submit",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            name: form.name,
-            email: form.email,
-            phone_or_telegram: form.phone || "-",
-            subject: form.subject,
-            message: form.message,
-          }),
-        }
-      );
-
-      const res = await response.json();
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: form.name,
+          email: form.email,
+          phone_or_telegram: form.phone || "-",
+          subject: form.subject,
+          message: form.message,
+        }),
+      }).then((r) => r.json());
 
       if (res.success) {
         setSent(true);
         setForm(initialForm);
       } else {
-        setError(
-          res.message ||
-            "Something went wrong. Please try again."
-        );
+        setError(res.message || "Something went wrong. Please try again.");
       }
     } catch {
-      setError(
-        "Could not send right now. Please check your connection and try again."
-      );
+      setError("Could not send right now. Please check your connection and try again.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <section
-      className="contact-section section-container"
-      id="contact"
-    >
-      {/* CONTACT GRADIENT BANNER */}
+    <section className="contact-section section-container" id="contact">
       <div className="contact-banner">
         <div className="contact-intro">
           <Send size={38} />
-
           <div>
             <h2>Let's Work Together!</h2>
-            <p>
-              I'm open to new opportunities and exciting projects.
-            </p>
+            <p>I'm open to new opportunities and exciting projects.</p>
           </div>
         </div>
 
-        <a href="#contact-form" className="contact-button">
-          <Mail size={18} />
-          Contact Me
-          <ArrowRight size={17} />
+        <a href={`mailto:${contact.email}`} className="contact-button">
+          <Mail size={18} /> Contact Me <ArrowRight size={17} />
         </a>
 
-        {/* CONTACT INFORMATION */}
         <div className="contact-details">
           <span>
-            <Mail />
-            {contact.email}
+            <Mail /> {contact.email}
           </span>
-
+          <PhoneMenu />
           <span>
-            <Phone />
-            {contact.phone}
-          </span>
-
-          <span>
-            <MapPin />
-            {contact.location}
+            <MapPin /> {contact.location}
           </span>
         </div>
       </div>
 
-      {/* CONTACT FORM */}
-      <form
-        className="contact-form"
-        id="contact-form"
-        onSubmit={handleSubmit}
-      >
+      <form className="contact-form" onSubmit={handleSubmit}>
         <h3>Get In Touch</h3>
 
         <div className="form-row">
           <label>
             Your Name
-
             <input
               type="text"
               name="name"
@@ -172,7 +118,6 @@ function Contact() {
 
           <label>
             Your Email Address
-
             <input
               type="email"
               name="email"
@@ -186,7 +131,6 @@ function Contact() {
         <div className="form-row">
           <label>
             Phone / Telegram (Optional)
-
             <input
               type="text"
               name="phone"
@@ -198,7 +142,6 @@ function Contact() {
 
           <label>
             Subject
-
             <input
               type="text"
               name="subject"
@@ -211,7 +154,6 @@ function Contact() {
 
         <label className="form-row-full">
           Message Details
-
           <textarea
             name="message"
             rows={5}
@@ -221,25 +163,14 @@ function Contact() {
           />
         </label>
 
-        {/* ERROR MESSAGE */}
-        {error && (
-          <p className="form-error">{error}</p>
-        )}
-
-        {/* SUCCESS MESSAGE */}
+        {error && <p className="form-error">{error}</p>}
         {sent && !error && (
           <p className="form-success">
-            Thanks! Your message has been sent.
-            I'll get back to you soon.
+            Thanks! Your message has been sent — I'll get back to you soon.
           </p>
         )}
 
-        {/* SUBMIT BUTTON */}
-        <button
-          type="submit"
-          className="primary-button form-submit"
-          disabled={loading}
-        >
+        <button type="submit" className="primary-button form-submit" disabled={loading}>
           {loading ? (
             <>
               <Loader2 size={18} className="spin" />

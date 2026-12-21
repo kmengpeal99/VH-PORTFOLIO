@@ -85,12 +85,6 @@ function Hero() {
             <small>Developer</small>
           </div>
         </div>
-
-        <div className="hero-caption">
-          Code. Create.
-          <br />
-          Innovate.
-        </div>
       </div>
     </section>
   );

@@ -5,8 +5,10 @@ import WorkSection from "./components/WorkSection";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ChatBot from "./components/ChatBot";
 import "./App.css";
 import LiveClock from "./components/LiveClock";
+
 
 function App() {
   return (
@@ -23,6 +25,7 @@ function App() {
       </main>
 
       <Footer />
+      <ChatBot />
     </div>
   );
 }

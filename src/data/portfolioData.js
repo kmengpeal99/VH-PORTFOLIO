@@ -4,8 +4,8 @@
 import { Instagram } from "lucide-react";
 
 export const profile = {
-  name: "So Veha",
-  firstName: "So",
+  name: "Veha So",
+  firstName: "Veha",
   role: "Front-End Developer",
   location: "Phnom Penh, Cambodia",
   education: "Computer Science",
@@ -96,3 +96,10 @@ export const journey = {
   description:
     "Continuously learning web development, building practical projects, and improving my skills in modern technologies.",
 };
+
+// TODO: replace with your real numbers/carriers before publishing.
+// Shown as a "Call via" dropdown with one option per number.
+export const phoneOptions = [
+  { carrier: "Cellcard", number: "078 850 015", initial: "C", color: "#f5a623" },
+  { carrier: "Smart", number: "096 856 4999", initial: "S", color: "#2f6fed" },
+];
