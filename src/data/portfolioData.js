@@ -22,7 +22,7 @@ export const socialLinks = {
 
 // TODO: replace with your real contact details before publishing.
 export const contact = {
-  email: "your-email@example.com",
+  email: "sovehait@gmail.com",
   phone: "Your phone number",
   location: "Phnom Penh, Cambodia",
 };
