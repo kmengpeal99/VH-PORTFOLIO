@@ -1,5 +1,6 @@
 import { Code2, ArrowRight } from "lucide-react";
 import { navLinks } from "../data/portfolioData";
+import PhoneMenu from "./PhoneMenu";
 
 function Navbar() {
   return (
@@ -19,9 +20,12 @@ function Navbar() {
         ))}
       </nav>
 
-      <a href="#contact" className="nav-button">
-        Let's Talk <ArrowRight size={16} />
-      </a>
+      <div className="navbar-actions">
+        <PhoneMenu />
+        <a href="#contact" className="nav-button">
+          Let's Talk <ArrowRight size={16} />
+        </a>
+      </div>
     </header>
   );
 }

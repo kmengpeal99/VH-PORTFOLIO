@@ -1291,3 +1291,31 @@ button {
 .phone-option svg {
   color: var(--muted);
 }
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .phone-popover {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .phone-popover {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
