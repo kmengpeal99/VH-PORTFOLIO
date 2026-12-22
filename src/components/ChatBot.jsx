@@ -3,7 +3,7 @@ import { MessageCircle, X, Send } from "lucide-react";
 import {
   profile,
   projects,
-  skills,
+  skillCategories,
   contact,
   socialLinks,
   journey,
@@ -21,7 +21,9 @@ const QUICK_TOPICS = [
 ];
 
 function skillsReply() {
-  const names = skills.map((s) => s.name).join(", ");
+  const names = skillCategories
+    .flatMap((category) => category.skills.map((s) => s.name))
+    .join(", ");
   return `${profile.name} works with: ${names}.`;
 }
 

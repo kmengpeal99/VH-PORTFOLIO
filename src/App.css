@@ -1,65 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-/* LIVE CLOCK */
-.live-clock {
-  max-width: 640px;
-  margin: 0 auto 40px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 12px 20px;
-  text-align: center;
-}
-
-.live-clock-en {
-  color: #8fd7ff;
-  font-size: 14px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3ddc84;
-  display: inline-block;
-  box-shadow: 0 0 6px #3ddc84;
-}
-
-.live-sep {
-  color: #4a5578;
-}
-
-.live-time {
-  font-weight: 700;
-  color: #fff;
-}
-
-.live-clock-km {
-  margin-top: 6px;
-  font-size: 14px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.live-clock-lunar {
-  color: #f4c95d;
-  font-weight: 600;
-}
-
-.live-clock-gregkm {
-  color: #c9b8d8;
-  font-size: 13px;
-}
-
 :root {
   font-family: 'Inter', sans-serif;
   color: #f8f9ff;
@@ -299,13 +240,6 @@ button {
   align-items: center;
 }
 
-.profile-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
-}
-
 .hero-circle {
   width: 315px;
   height: 365px;
@@ -521,8 +455,8 @@ button {
 
 .work-section {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 25px;
+  grid-template-columns: 1fr;
+  gap: 45px;
   margin-top: 45px;
 }
 
@@ -531,8 +465,8 @@ button {
 }
 
 .skills-area {
-  border-left: 1px solid #ffffff13;
-  padding-left: 25px;
+  border-top: 1px solid #ffffff13;
+  padding-top: 35px;
 }
 
 .section-heading {
@@ -684,39 +618,80 @@ button {
   margin-top: 5px;
 }
 
-.skills-grid {
+.skills-grid-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
 }
 
-.skill-card {
+.skill-card-group {
   background: linear-gradient(140deg, #1a2544, #121a31);
-  border: 1px solid #ffffff09;
-  border-radius: 11px;
-  min-height: 83px;
+  border: 1px solid #ffffff12;
+  border-radius: 16px;
+  padding: 20px;
+  transition: 0.25s;
+}
+
+.skill-card-group:hover {
+  border-color: #ffffff2a;
+  transform: translateY(-3px);
+}
+
+.skill-card-header {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.skill-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  transition: .25s;
+  color: #fff;
+  flex-shrink: 0;
 }
 
-.skill-card:hover {
-  background: #29345d;
-  transform: translateY(-4px);
+.skill-card-header h3 {
+  font-size: 15px;
 }
 
-.skill-icon {
-  font-size: 24px;
-  font-weight: 800;
+.skill-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.skill-card span {
-  font-size: 10px;
+.skill-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
   font-weight: 600;
+  margin-bottom: 6px;
   color: #e1e7f7;
+}
+
+.skill-bar-label span:last-child {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.skill-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 10px;
+  background: #ffffff14;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
 }
 
 /* JOURNEY */
@@ -825,6 +800,10 @@ button {
   align-items: center;
   gap: 8px;
   font-size: 11px;
+}
+
+.contact-details svg {
+  width: 16px;
 }
 
 .contact-form {
@@ -947,10 +926,6 @@ button {
     padding-left: 0;
   }
   .work-section { grid-template-columns: 1fr; }
-  .skills-area {
-    border-left: none;
-    padding-left: 0;
-  }
 }
 
 @media (max-width: 700px) {
@@ -1002,14 +977,14 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .skills-grid { grid-template-columns: repeat(3, 1fr); }
+  .skills-grid-cards { grid-template-columns: 1fr; }
 
   .contact-banner { justify-content: center; }
   .contact-intro { width: 100%; }
   .contact-details { justify-content: flex-start; }
 
   .footer {
-    padding: 20px 0;
+    padding: 20px 0 90px;
     flex-direction: column;
     text-align: center;
   }
@@ -1208,6 +1183,8 @@ button {
   font-family: inherit;
   cursor: pointer;
   padding: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .phone-chevron {
@@ -1306,16 +1283,128 @@ button {
   }
 }
 
-.navbar-actions {
+/* LIVE CLOCK — premium widget */
+
+.live-clock-card {
+  position: relative;
+  max-width: 420px;
+  margin: 28px auto 0;
+  padding: 20px 26px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #161f3d 0%, #0c1226 100%);
+  border: 1px solid #ffffff18;
+  box-shadow: 0 20px 50px -20px #693bff55, inset 0 1px 0 #ffffff0f;
+  text-align: center;
+  overflow: hidden;
+}
+
+.live-clock-glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 120px;
+  background: radial-gradient(closest-side, #7c3bff55, transparent);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.live-clock-top {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.live-clock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #c9b8ff;
+  background: #ffffff0f;
+  border: 1px solid #ffffff1a;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.live-clock-time-row {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.live-clock-icon {
+  color: var(--purple);
+}
+
+.live-clock-time {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ffffff, #c9b8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-clock-date-en {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.live-clock-divider {
+  width: 60px;
+  height: 2px;
+  margin: 16px auto;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--purple), var(--blue), transparent);
+}
+
+.live-clock-km {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.live-clock-lunar {
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ffd27a, #ffb86b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.live-clock-gregkm {
+  font-size: 12px;
+  color: #9aa7d6;
 }
 
 @media (max-width: 480px) {
-  .phone-popover {
-    left: auto;
-    right: 0;
-    transform: none;
+  .live-clock-card {
+    margin: 20px 16px 0;
+    padding: 16px 18px;
   }
+
+  .live-clock-time {
+    font-size: 26px;
+  }
+}
+
+.profile-photo {
+  width: 85%;
+  height: 90%;
+  object-fit: cover;
+  border-radius: 48% 48% 15% 15%;
+  border: 1px solid #ffffff20;
 }

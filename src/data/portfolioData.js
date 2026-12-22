@@ -1,11 +1,9 @@
 // All editable content for the portfolio lives here.
 // Update the values below instead of digging through component files.
 
-import { Instagram } from "lucide-react";
-
 export const profile = {
-  name: "Veha So",
-  firstName: "Veha",
+  name: "So Veha",
+  firstName: "So",
   role: "Front-End Developer",
   location: "Phnom Penh, Cambodia",
   education: "Computer Science",
@@ -16,18 +14,25 @@ export const profile = {
 
 // TODO: replace with your real handles/links before publishing.
 export const socialLinks = {
-  github: "https://github.com/kmengpeal99",
-  Instagram: "https://www.instagram.com/i_am_veha?knvt=anBhc2lycWFpc2Ez&utm_source=qr",
-  facebook: "https://www.facebook.com/share/1FnQxrYsrZ/?mibextid=wwXIfr",
-  telegram: "https://t.me/soveha",
+  github: "https://github.com/",
+  linkedin: "https://linkedin.com/",
+  youtube: "https://youtube.com/",
+  telegram: "https://t.me/",
 };
 
 // TODO: replace with your real contact details before publishing.
 export const contact = {
-  email: "sovehait@gmail.com",
-  phone: "078 850 015",
+  email: "your-email@example.com",
+  phone: "Your phone number",
   location: "Phnom Penh, Cambodia",
 };
+
+// TODO: replace with your real numbers/carriers before publishing.
+// Shown as a "Call via" dropdown with one option per number.
+export const phoneOptions = [
+  { carrier: "Cellcard", number: "076 634 3396", initial: "C", color: "#f5a623" },
+  { carrier: "Smart", number: "096 634 3396", initial: "S", color: "#2f6fed" },
+];
 
 export const navLinks = [
   { href: "#home", label: "Home" },
@@ -75,19 +80,44 @@ export const projects = [
   },
 ];
 
-export const skills = [
-  { name: "React", icon: "⚛️" },
-  { name: "Next.js", icon: "▲" },
-  { name: "TypeScript", icon: "TS" },
-  { name: "Tailwind CSS", icon: "🌊" },
-  { name: "JavaScript", icon: "JS" },
-  { name: "HTML5", icon: "🌐" },
-  { name: "CSS3", icon: "🎨" },
-  { name: "Git", icon: "🔀" },
-  { name: "Node.js", icon: "🟢" },
-  { name: "MySQL", icon: "🐬" },
-  { name: "Java", icon: "☕" },
-  { name: "Python", icon: "🐍" },
+// TODO: adjust these percentages to honestly reflect your own skill level.
+export const skillCategories = [
+  {
+    title: "Frontend",
+    icon: "Code2",
+    skills: [
+      { name: "React", percent: 85 },
+      { name: "Next.js", percent: 75 },
+      { name: "JavaScript", percent: 88 },
+      { name: "TypeScript", percent: 70 },
+    ],
+  },
+  {
+    title: "Styling & Markup",
+    icon: "Palette",
+    skills: [
+      { name: "Tailwind CSS", percent: 80 },
+      { name: "HTML5", percent: 90 },
+      { name: "CSS3", percent: 88 },
+    ],
+  },
+  {
+    title: "Backend & Database",
+    icon: "Database",
+    skills: [
+      { name: "Node.js", percent: 70 },
+      { name: "MySQL", percent: 75 },
+    ],
+  },
+  {
+    title: "Languages & Tools",
+    icon: "Terminal",
+    skills: [
+      { name: "Java", percent: 65 },
+      { name: "Python", percent: 65 },
+      { name: "Git", percent: 80 },
+    ],
+  },
 ];
 
 export const journey = {
@@ -96,10 +126,3 @@ export const journey = {
   description:
     "Continuously learning web development, building practical projects, and improving my skills in modern technologies.",
 };
-
-// TODO: replace with your real numbers/carriers before publishing.
-// Shown as a "Call via" dropdown with one option per number.
-export const phoneOptions = [
-  { carrier: "Cellcard", number: "078 850 015", initial: "C", color: "#f5a623" },
-  { carrier: "Smart", number: "096 856 4999", initial: "S", color: "#2f6fed" },
-];

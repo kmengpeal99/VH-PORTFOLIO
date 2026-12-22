@@ -1,4 +1,4 @@
-import { Github, Linkedin, Youtube, Send, ArrowRight, Mail, Code2, Sparkles, Facebook, Instagram } from "lucide-react";
+import { Github, Linkedin, Youtube, Send, ArrowRight, Mail, Sparkles, Download } from "lucide-react";
 import { profile, socialLinks } from "../data/portfolioData";
 import profilePhoto from "../assets/profile.jpg";
 
@@ -33,19 +33,24 @@ function Hero() {
             <Mail size={18} />
             Contact Me
           </a>
+
+          <a href="/CV.pdf" download="So Veha - CV.pdf" className="outline-button">
+            <Download size={18} />
+            Download My CV
+          </a>
         </div>
 
         <div className="social-links">
-          <a href={socialLinks.github} target="https://github.com/kmengpeal99" rel="noreferrer" aria-label="GitHub">
+          <a href={socialLinks.github} target="_blank" rel="noreferrer" aria-label="GitHub">
             <Github />
           </a>
-          <a href={socialLinks.Instagram} target="https://www.instagram.com/i_am_veha?knvt=anBhc2lycWFpc2Ez&utm_source=qr" rel="noreferrer" aria-label="LinkedIn">
-            <Instagram />
+          <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <Linkedin />
           </a>
-          <a href={socialLinks.facebook} target="https://www.facebook.com/share/1FnQxrYsrZ/?mibextid=wwXIfr" rel="noreferrer" aria-label="YouTube">
-            <Facebook />
+          <a href={socialLinks.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
+            <Youtube />
           </a>
-          <a href={socialLinks.telegram} target="https://t.me/soveha" rel="noreferrer" aria-label="Telegram">
+          <a href={socialLinks.telegram} target="_blank" rel="noreferrer" aria-label="Telegram">
             <Send />
           </a>
           <span className="social-message">
