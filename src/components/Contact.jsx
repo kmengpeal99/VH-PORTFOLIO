@@ -6,7 +6,7 @@ import PhoneMenu from "./PhoneMenu";
 // Get this from https://web3forms.com (free) — it tells Web3Forms which
 // inbox to deliver submissions to. Safe to keep in client-side code;
 // that's how Web3Forms is designed to work.
-const WEB3FORMS_ACCESS_KEY = "test-key-123";
+const WEB3FORMS_ACCESS_KEY = "c7b3e86c-8d40-439b-a0c1-810bc6b07670";
 
 const initialForm = {
   name: "",
