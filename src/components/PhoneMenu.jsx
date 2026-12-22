@@ -36,7 +36,7 @@ function PhoneMenu() {
           {phoneOptions.map((p) => (
             <a
               key={p.carrier}
-              href={`tel:${p.number.replace(/\s+/g, "")}`}
+              href={`tel:+855${p.number.replace(/\s+/g, "").replace(/^0/, "")}`}
               className="phone-option"
             >
               <span className="phone-badge" style={{ background: p.color }}>
