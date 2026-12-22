@@ -1,6 +1,8 @@
 // All editable content for the portfolio lives here.
 // Update the values below instead of digging through component files.
 
+import { FactoryIcon, Instagram } from "lucide-react";
+
 export const profile = {
   name: "So Veha",
   firstName: "So",
@@ -14,16 +16,16 @@ export const profile = {
 
 // TODO: replace with your real handles/links before publishing.
 export const socialLinks = {
-  github: "https://github.com/",
-  linkedin: "https://linkedin.com/",
-  youtube: "https://youtube.com/",
-  telegram: "https://t.me/",
+  github: "https://github.com/kmengpeal99",
+  Instagram: "https://www.instagram.com/i_am_veha?knvt=anBhc2lycWFpc2Ez&utm_source=qr",
+  facebook: "https://www.facebook.com/share/1FnQxrYsrZ/?mibextid=wwXIfr",
+  telegram: "https://t.me/soveha",
 };
 
 // TODO: replace with your real contact details before publishing.
 export const contact = {
   email: "sovehait@gmail.com",
-  phone: "",
+  phone: "855 78 850 015 / 855 96 846 4999",
   location: "Phnom Penh, Cambodia",
 };
 
