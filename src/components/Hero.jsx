@@ -41,16 +41,16 @@ function Hero() {
         </div>
 
         <div className="social-links">
-          <a href={socialLinks.github} target="https://github.com/kmengpeal99" rel="noreferrer" aria-label="GitHub">
+          <a href={socialLinks.github} target="_blank" rel="noreferrer" aria-label="GitHub">
             <Github />
           </a>
-          <a href={socialLinks.Instagram} target="https://www.instagram.com/i_am_veha?knvt=anBhc2lycWFpc2Ez&utm_source=qr" rel="noreferrer" aria-label="LinkedIn">
+          <a href={socialLinks.Instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
             <Instagram />
           </a>
-          <a href={socialLinks.facebook} target="https://www.facebook.com/share/1FnQxrYsrZ/?mibextid=wwXIfr" rel="noreferrer" aria-label="YouTube">
+          <a href={socialLinks.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
             <Facebook />
           </a>
-          <a href={socialLinks.telegram} target="https://t.me/soveha" rel="noreferrer" aria-label="Telegram">
+          <a href={socialLinks.telegram} target="_blank" rel="noreferrer" aria-label="Telegram">
             <Send />
           </a>
           <span className="social-message">
